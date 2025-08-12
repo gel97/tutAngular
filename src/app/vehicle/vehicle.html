@@ -1,0 +1,62 @@
+<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#vehicleModal" (click)="isAdd = true"> Add Vehicle</button>
+&nbsp; &nbsp;
+
+
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Brand</th>
+      <th>Model</th>
+      <th>Transmission</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (vehicleData of vehicles; track $index){
+    <tr>
+      <td>
+        {{$index + 1}}
+      </td>
+      <td>
+        {{vehicleData.brandId}}
+      </td>
+      <td>
+        {{vehicleData.modelDesc}}
+
+      </td>
+      <td>
+        {{vehicleData.transType}}
+      </td>
+      <td>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#vehicleModal" (click)="isAdd = false; vehicle = vehicleData">Edit</button>
+      </td>
+    </tr>
+    }
+  </tbody>
+
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="vehicleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">{{isAdd? 'Add' : 'Update'}} Vehicle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" [(ngModel)]="vehicle.vehicleId" class="form-control" placeholder="Vehicle Id">
+        <input type="text" [(ngModel)]="vehicle.plateNo" class="form-control" placeholder="Plate No">
+        <input type="text" [(ngModel)]="vehicle.brandId" class="form-control" placeholder="Brand">
+        <input type="text" [(ngModel)]="vehicle.modelDesc" class="form-control" placeholder="Model">
+        <input type="text" [(ngModel)]="vehicle.transType" class="form-control" placeholder="Transmision Type">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="isAdd ? addVehicle() : editVehicle()">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

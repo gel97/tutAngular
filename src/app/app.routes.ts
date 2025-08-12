@@ -3,6 +3,7 @@ import { Home } from './home/home';
 import { EmployeeDetails } from './employee-details/employee-details';
 import { Login } from './login/login';
 import { MainLayout } from './layout/main-layout/main-layout';
+import { Vehicle } from './vehicle/vehicle';
 
 export const routes: Routes = [
   {
@@ -17,6 +18,10 @@ export const routes: Routes = [
         path: 'employee',
         component: EmployeeDetails,
       },
+      {
+        path: 'vehicle',
+        component: Vehicle
+      }
     ],
   },
   {
